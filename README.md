@@ -68,13 +68,6 @@ If you changed the backend port, point Vite at the alternate API URL:
 VITE_API_URL=http://localhost:8010/sort npm run dev
 ```
 
-## Team Roles
-
-- React/frontend lead
-- Python algorithms/backend lead
-- UI/CSS lead
-- Testing/docs/presentation lead
-
 ## How It Works
 
 The frontend sends the current array and selected algorithm name to the backend. The backend runs the selected Python sorting algorithm and returns animation steps. The frontend then visualizes these steps by changing bar heights and colors.
