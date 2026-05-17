@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-05-17T20:05:00.000Z",
+  "title": "Design System: Sorting Algorithm Visualizer",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "#090d14",
+        "tonalRamp": ["oklch(15% 0.018 255)", "oklch(25% 0.018 255)", "oklch(35% 0.016 255)", "oklch(45% 0.014 255)", "oklch(58% 0.012 255)", "oklch(70% 0.01 255)", "oklch(84% 0.006 255)", "oklch(95% 0.003 255)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#141c29",
+        "tonalRamp": ["oklch(15% 0.018 255)", "oklch(25% 0.018 255)", "oklch(35% 0.016 255)", "oklch(45% 0.014 255)", "oklch(58% 0.012 255)", "oklch(70% 0.01 255)", "oklch(84% 0.006 255)", "oklch(95% 0.003 255)"]
+      },
+      "accent-mint": {
+        "role": "primary",
+        "displayName": "Accent Mint",
+        "canonical": "#2dd4bf",
+        "tonalRamp": ["oklch(15% 0.06 185)", "oklch(25% 0.07 185)", "oklch(35% 0.08 185)", "oklch(45% 0.09 185)", "oklch(58% 0.11 185)", "oklch(70% 0.1 185)", "oklch(84% 0.06 185)", "oklch(95% 0.025 185)"]
+      },
+      "compare-pink": {
+        "role": "secondary",
+        "displayName": "Compare Pink",
+        "canonical": "#fb4d8d",
+        "tonalRamp": ["oklch(15% 0.08 355)", "oklch(25% 0.11 355)", "oklch(35% 0.14 355)", "oklch(45% 0.17 355)", "oklch(58% 0.19 355)", "oklch(70% 0.15 355)", "oklch(84% 0.08 355)", "oklch(95% 0.03 355)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Main title only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, subtitles, status text, and educational copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Control labels, stat labels, and compact metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-shadow",
+        "value": "0 12px 32px rgba(0, 0, 0, 0.24)",
+        "purpose": "Default shadow for panels and stat cards."
+      },
+      {
+        "name": "canvas-shadow",
+        "value": "0 24px 64px rgba(0, 0, 0, 0.36)",
+        "purpose": "Central visualization area."
+      },
+      {
+        "name": "mint-lift",
+        "value": "0 16px 34px rgba(45, 212, 191, 0.24)",
+        "purpose": "Primary action only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fast",
+        "value": "150ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Bar color, transform, and shadow changes."
+      },
+      {
+        "name": "control-standard",
+        "value": "180ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Button hover and control feedback."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1180px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Mint run action for the main sorting command.",
+      "html": "<button class=\"ds-btn-primary\">Start Sorting</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 44px; padding: 0.75rem 0.95rem; color: #062b27; background: #2dd4bf; border: 1px solid #2dd4bf; border-radius: 8px; font: 800 1rem Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 0 16px 34px rgba(45, 212, 191, 0.24); transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { transform: translateY(-1px); background: #5eead4; } .ds-btn-primary:focus-visible { outline: 3px solid rgba(45, 212, 191, 0.28); outline-offset: 3px; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Matte dark rail surface for controls and information.",
+      "html": "<section class=\"ds-panel\"><h3>Controls</h3><p>Configure and run the visualization.</p></section>",
+      "css": ".ds-panel { width: 260px; padding: 18px; color: #eef4fb; background: linear-gradient(180deg, #141c29, #111925); border: 1px solid #2b3a50; border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24); font-family: Inter, system-ui, sans-serif; } .ds-panel h3 { margin: 0 0 6px; font-size: 1rem; line-height: 1.2; } .ds-panel p { margin: 0; color: #91a0b5; line-height: 1.62; }"
+    },
+    {
+      "name": "Sorting Canvas",
+      "kind": "custom",
+      "refersTo": "bar-visualization",
+      "description": "Deep visualization canvas inside the dark console interface.",
+      "html": "<div class=\"ds-bars\"><span class=\"ds-bar\"></span><span class=\"ds-bar ds-bar-compare\"></span><span class=\"ds-bar ds-bar-swap\"></span><span class=\"ds-bar ds-bar-sorted\"></span></div>",
+      "css": ".ds-bars { display: flex; align-items: flex-end; gap: 6px; height: 180px; padding: 18px; background: linear-gradient(180deg, rgba(7, 10, 16, 0.92), rgba(3, 6, 11, 0.98)); border: 1px solid #273246; border-radius: 8px; } .ds-bar { width: 28px; height: 70%; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #67e8f9, #0f9faf); box-shadow: 0 8px 18px rgba(103, 232, 249, 0.14); transition: height 150ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-bar-compare { height: 90%; background: linear-gradient(180deg, #ff85ad, #fb4d8d); transform: translateY(-7px); } .ds-bar-swap { height: 50%; background: linear-gradient(180deg, #fbbf24, #f59e0b); transform: translateY(-10px); } .ds-bar-sorted { height: 82%; background: linear-gradient(180deg, #86efac, #22c55e); }"
+    },
+    {
+      "name": "Step Explanation",
+      "kind": "custom",
+      "refersTo": "step-panel",
+      "description": "Plain-language explanation of the current backend sorting step.",
+      "html": "<section class=\"ds-step\"><div><h3>Step Explanation</h3><span>12/85</span></div><p>Step 12 of 85: Comparing positions 4 and 5.</p></section>",
+      "css": ".ds-step { width: 360px; padding: 16px; color: #eef4fb; background: linear-gradient(180deg, #141c29, #111925); border: 1px solid #2b3a50; border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24); font-family: Inter, system-ui, sans-serif; } .ds-step div { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; } .ds-step h3 { margin: 0; font-size: 1rem; } .ds-step span { color: #2dd4bf; font-weight: 800; } .ds-step p { margin: 0; color: #cbd6e5; line-height: 1.62; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Algorithm Console",
+    "overview": "This interface should feel like a serious dark-mode console for presenting algorithm behavior. The structure is still familiar product UI: a control rail, a central visualization workspace, stats beside the animation, and a right information rail.",
+    "keyCharacteristics": [
+      "Matte dark surfaces with a restrained mint accent.",
+      "Stats placed directly above the visualization to make the run state obvious.",
+      "A step explanation panel translates backend events into presentation-friendly language.",
+      "Comparison mode uses paired lanes so two algorithms can be evaluated on the same array.",
+      "Timers show elapsed playback time for each active algorithm lane.",
+      "Right rail combines algorithm explanation and legend.",
+      "Strong semantic colors reserved for sorting states.",
+      "Crisp 8px product components with visible borders and focus states."
+    ],
+    "rules": [
+      {
+        "name": "The Matte Console Rule",
+        "body": "Use dark surfaces, borders, and soft shadows. Do not bring back decorative blur or glass panels.",
+        "section": "colors"
+      },
+      {
+        "name": "The State Color Rule",
+        "body": "Pink, amber, purple, green, lime, and ice are semantic bar states. Do not use them as decorative panel colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dense Review Rule",
+        "body": "Keep text readable and compact. Avoid oversized marketing typography inside the tool surface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow Budget Rule",
+        "body": "Glow belongs to bars and the primary action. Panels do not glow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the sorting bars and stats as the clearest visual elements on the screen.",
+      "Do use 8px corners for cards, panels, buttons, inputs, and stat cards.",
+      "Do keep mint focused on primary actions, focus rings, status, and stat icons.",
+      "Do preserve clear professor-review affordances: readable labels, obvious controls, visible stats, and direct status text.",
+      "Do keep animation smooth and short, using transitions around 150ms to 250ms for state changes.",
+      "Do label the timer as playback elapsed time when explaining the project."
+    ],
+    "donts": [
+      "Don't make it look like an \"overly neon\" demo. Vivid color is allowed only as semantic state feedback.",
+      "Don't make it look like a \"toy app.\" Avoid playful typography, cartoon styling, or novelty interactions.",
+      "Don't make it look \"basic.\" Avoid bare unstyled controls, default browser layout, and tutorial-page spacing.",
+      "Don't use colored side-stripe borders, gradient text, or identical decorative card grids.",
+      "Don't reintroduce decorative glassmorphism. The dark mode should be matte and controlled."
+    ]
+  }
+}
