@@ -20,3 +20,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Local design/skill notes
+.impeccable/
+DESIGN.md
+PRODUCT.md
